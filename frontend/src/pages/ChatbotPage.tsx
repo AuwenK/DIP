@@ -12,7 +12,7 @@ export function ChatbotPage() {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: 'assistant',
-      content: 'Hi! I am Owen your friendly AI assistant. Ask me anything about engineering or just have a chat!',
+      content: 'Hi! I am your friendly AI assistant. Ask me anything about engineering or just have a chat!',
     },
   ]);
   const [input, setInput] = useState('');
