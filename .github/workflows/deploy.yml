@@ -1,0 +1,28 @@
+name: Deploy to EC2
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            cd ~/DIP
+            git pull origin main
+            docker stop dip-app || true
+            docker rm dip-app || true
+            docker build -t dip-app .
+            docker run -d \
+              --name dip-app \
+              --restart unless-stopped \
+              -p 80:3001 \
+              --env-file ~/.env.dip \
+              dip-app

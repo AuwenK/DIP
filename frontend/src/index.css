@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-surface text-text-main font-sans;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+  }
+  .dark body {
+    background-color: #14171A;
+    color: #E8EDE5;
+  }
+
+  /* Fluid heading sizes */
+  h1 { font-size: clamp(1.5rem, 4vw, 2.25rem); letter-spacing: -0.025em; }
+  h2 { font-size: clamp(1.25rem, 3vw, 1.75rem); letter-spacing: -0.02em; }
+  h3 { font-size: clamp(1rem, 2.5vw, 1.25rem); letter-spacing: -0.015em; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-xl px-6 py-3 font-semibold text-base transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-primary text-white hover:bg-primary-dark active:scale-95 focus:ring-primary;
+  }
+  .btn-secondary {
+    @apply btn bg-white text-text-main border-2 border-gray-200 hover:bg-gray-50 active:scale-95 focus:ring-gray-200 dark:bg-dark-card dark:text-[#E8EDE5] dark:border-dark-border dark:hover:bg-[#252D38];
+  }
+  .btn-danger {
+    @apply btn bg-danger text-white hover:bg-red-600 active:scale-95 focus:ring-danger;
+  }
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-gray-100 p-6 dark:bg-dark-card dark:border-dark-border;
+  }
+  .input {
+    @apply w-full rounded-xl border-2 border-gray-200 px-4 py-3 text-text-main bg-white focus:outline-none focus:border-primary transition-colors
+           dark:bg-dark-card dark:border-dark-border dark:text-[#E8EDE5] dark:placeholder-[#4A5568] dark:focus:border-primary;
+  }
+}
+
+/* Slide up animation for feedback panel */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.slide-up {
+  animation: slideUp 0.25s ease-out;
+}
+
+/* Scale-in for correct answer (no bounce overshoot) */
+@keyframes bounceIn {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.bounce-in {
+  animation: bounceIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
