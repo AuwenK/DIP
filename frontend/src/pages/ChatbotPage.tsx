@@ -46,7 +46,7 @@ export function ChatbotPage() {
     <div className="max-w-4xl mx-auto px-4 py-8">
       <div className="mb-6">
         <h1 className="text-2xl font-extrabold text-text-main">AI Chatbot</h1>
-        <p className="text-sm text-gray-500 mt-1">Powered by NTU's No.1 EEE student.</p>
+        <p className="text-sm text-gray-500 mt-1">Powered by GEMINI AI.</p>
       </div>
 
       <div className="bg-white border border-gray-100 rounded-2xl p-4 h-[60vh] overflow-y-auto space-y-3">
